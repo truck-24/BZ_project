@@ -1,0 +1,539 @@
+media:
+- name: project-assets
+  label: Project Assets
+  input: assets/projects
+  output: /assets/projects
+  categories:
+  - image
+  - video
+  - audio
+  rename: safe
+  maxsize: 1GB
+- name: profile-assets
+  label: Profile Assets
+  input: assets/uploads
+  output: /assets/uploads
+  categories:
+  - image
+  rename: safe
+  maxsize: 20MB
+content:
+- name: projects
+  label: Projects
+  type: group
+  items:
+  - name: case_studies
+    label: Case Studies
+    type: file
+    path: data/case_studies.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - &id001
+      name: slug
+      label: Project folder / URL slug
+      type: string
+      required: true
+      pattern: ^[a-z0-9]+(?:-[a-z0-9]+)*$
+    - &id002
+      name: title
+      label: Project
+      type: string
+      required: true
+    - &id003
+      name: category
+      label: Category
+      type: string
+    - &id004
+      name: platform
+      label: Platform tag
+      type: string
+      description: Optional label shown on the project thumbnail, e.g. Behance, YouTube, ArtStation. Auto-detected
+        from the URL if empty.
+    - &id005
+      name: thumbnail
+      label: Gallery thumbnail (808 × 632)
+      type: image
+      options:
+        media: project-assets
+        extensions:
+        - png
+        - jpg
+        - jpeg
+        - webp
+    - &id006
+      name: description
+      label: Short description
+      type: text
+    - &id007
+      name: published
+      label: Published
+      type: boolean
+      default: true
+    - &id008
+      name: sort_order
+      label: Display order
+      type: number
+      default: 100
+    - name: background_color
+      label: Case Study background color
+      type: string
+      description: 'CSS color for the project page, e.g. #ffffff, #111111 or rgb(20, 20, 20).'
+    - name: cover_image
+      label: Case Study cover image (optional)
+      type: image
+      options:
+        media: project-assets
+        extensions:
+        - png
+        - jpg
+        - jpeg
+        - webp
+    - name: show_thumbnail_as_cover
+      label: Use thumbnail as cover when no cover image is set
+      type: boolean
+      default: false
+    - name: body
+      label: Intro content (Markdown)
+      type: text
+    - name: music_file
+      label: Background music file
+      type: file
+      options:
+        media: project-assets
+        categories:
+        - audio
+        extensions:
+        - mp3
+        - wav
+        - ogg
+        - m4a
+        - aac
+        - flac
+    - name: music_autoplay
+      label: Autoplay music
+      type: boolean
+      default: false
+      description: Browsers may block autoplay with sound until the visitor interacts with the page.
+    - name: music_loop
+      label: Loop music
+      type: boolean
+      default: false
+    - name: sections
+      label: Case Study Layout — ordered layers / blocks
+      type: block
+      blockKey: type
+      list: true
+      blocks:
+      - name: image
+        label: Image layer
+        fields:
+        - name: image
+          label: Image
+          type: image
+          options:
+            media: project-assets
+            extensions:
+            - png
+            - jpg
+            - jpeg
+            - webp
+        - name: alt
+          label: Alt text
+          type: string
+        - name: caption
+          label: Caption
+          type: string
+        - name: width
+          label: Content width (%)
+          type: select
+          default: '100'
+          options:
+            values:
+            - '100'
+            - '90'
+            - '75'
+            - '60'
+            - '50'
+            - '40'
+            - '25'
+        - name: alignment
+          label: Horizontal alignment
+          type: select
+          default: center
+          options:
+            values:
+            - left
+            - center
+            - right
+        - name: offset_x
+          label: Move X (px)
+          type: number
+          description: Positive moves right; negative moves left.
+        - name: offset_y
+          label: Move Y (px)
+          type: number
+          description: Positive moves down; negative moves up.
+        - name: background_color
+          label: Layer background color
+          type: string
+        - name: padding_top
+          label: Top spacing (px)
+          type: number
+        - name: padding_bottom
+          label: Bottom spacing (px)
+          type: number
+      - name: video
+        label: Video layer
+        fields:
+        - name: video_file
+          label: Uploaded video file
+          type: file
+          options:
+            media: project-assets
+            categories:
+            - video
+            extensions:
+            - mp4
+            - webm
+            - mov
+            - m4v
+        - name: video_url
+          label: YouTube / Vimeo / Wistia embed or direct video URL
+          type: string
+        - name: embed_url
+          label: 'Embed URL or <iframe> code'
+          type: text
+          description: 'Dán URL embed hoặc dán nguyên thẻ <iframe>...</iframe> (Wistia, YouTube, Vimeo...).'
+        - name: poster_image
+          label: Video poster image (optional)
+          type: image
+          options:
+            media: project-assets
+            extensions:
+            - png
+            - jpg
+            - jpeg
+            - webp
+        - name: controls
+          label: Show video controls
+          type: boolean
+          default: true
+        - name: width
+          label: Content width (%)
+          type: select
+          default: '100'
+          options:
+            values:
+            - '100'
+            - '90'
+            - '75'
+            - '60'
+            - '50'
+            - '40'
+            - '25'
+        - name: alignment
+          label: Horizontal alignment
+          type: select
+          default: center
+          options:
+            values:
+            - left
+            - center
+            - right
+        - name: offset_x
+          label: Move X (px)
+          type: number
+        - name: offset_y
+          label: Move Y (px)
+          type: number
+        - name: background_color
+          label: Layer background color
+          type: string
+        - name: padding_top
+          label: Top spacing (px)
+          type: number
+        - name: padding_bottom
+          label: Bottom spacing (px)
+          type: number
+      - name: text
+        label: Text layer
+        fields:
+        - name: heading
+          label: Heading
+          type: string
+        - name: text
+          label: Text content
+          type: rich-text
+        - name: width
+          label: Content width (%)
+          type: select
+          default: '85'
+          options:
+            values:
+            - '100'
+            - '90'
+            - '85'
+            - '75'
+            - '60'
+            - '50'
+            - '40'
+        - name: alignment
+          label: Horizontal alignment
+          type: select
+          default: center
+          options:
+            values:
+            - left
+            - center
+            - right
+        - name: offset_x
+          label: Move X (px)
+          type: number
+        - name: offset_y
+          label: Move Y (px)
+          type: number
+        - name: background_color
+          label: Layer background color
+          type: string
+        - name: padding_top
+          label: Top spacing (px)
+          type: number
+        - name: padding_bottom
+          label: Bottom spacing (px)
+          type: number
+      - name: embed
+        label: External embed layer
+        fields:
+        - name: embed_title
+          label: Embed title
+          type: string
+        - name: embed_url
+          label: 'Embed URL or <iframe> code'
+          type: text
+          description: 'Dán URL embed hoặc dán nguyên thẻ <iframe>...</iframe> (Wistia, YouTube, Vimeo...).'
+        - name: width
+          label: Content width (%)
+          type: select
+          default: '100'
+          options:
+            values:
+            - '100'
+            - '90'
+            - '75'
+            - '60'
+            - '50'
+            - '40'
+            - '25'
+        - name: alignment
+          label: Horizontal alignment
+          type: select
+          default: center
+          options:
+            values:
+            - left
+            - center
+            - right
+        - name: offset_x
+          label: Move X (px)
+          type: number
+        - name: offset_y
+          label: Move Y (px)
+          type: number
+        - name: background_color
+          label: Layer background color
+          type: string
+        - name: padding_top
+          label: Top spacing (px)
+          type: number
+        - name: padding_bottom
+          label: Bottom spacing (px)
+          type: number
+      - name: spacer
+        label: Spacer / empty layer
+        fields:
+        - name: height
+          label: Height (px)
+          type: number
+          default: 80
+    - name: videos
+      label: Additional YouTube / Vimeo videos (legacy)
+      type: string
+      list: true
+  - name: url_items
+    label: External Links
+    type: file
+    path: data/url_items.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - &id009
+      name: link_url
+      label: Original project URL
+      type: string
+      description: URL của trang web bên ngoài. Dùng cho type Nhúng URL hoặc làm URL nguồn cho Iframe.
+  - name: iframe_items
+    label: Iframe Embeds
+    type: file
+    path: data/iframe_items.json
+    format: json
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title}'
+    fields:
+    - *id001
+    - *id002
+    - *id003
+    - *id004
+    - *id005
+    - *id006
+    - *id007
+    - *id008
+    - *id009
+    - name: embed_url
+      label: 'Embed URL or <iframe> code'
+      type: text
+      description: 'Dán URL embed hoặc dán nguyên thẻ <iframe>...</iframe> (Wistia, YouTube, Vimeo...). Nếu để trống, hệ thống thử dùng link_url.'
+- name: website
+  label: Website
+  type: group
+  items:
+  - name: brand
+    label: Brand Name & Footer
+    type: file
+    path: data/brand.json
+    format: json
+    fields:
+    - name: brand_name
+      label: Brand name (header)
+      type: string
+      required: true
+    - name: footer_name
+      label: Footer copyright name
+      type: string
+    - name: brand_logo
+      label: Brand logo image (optional)
+      type: image
+      options:
+        media: profile-assets
+        extensions:
+        - png
+        - jpg
+        - jpeg
+        - webp
+        - svg
+  - name: title
+    label: Website Title & SEO
+    type: file
+    path: data/title.json
+    format: json
+    fields:
+    - name: page_title
+      label: Browser tab title
+      type: string
+      required: true
+    - name: meta_description
+      label: Meta description (SEO)
+      type: text
+    - name: site_status
+      label: Header right label
+      type: string
+    - name: projects_heading
+      label: Projects section heading
+      type: string
+    - name: project_title_separator
+      label: Project title separator
+      type: string
+- name: information
+  label: Information
+  type: group
+  items:
+  - name: info
+    label: Profile Info
+    type: file
+    path: data/info.json
+    format: json
+    fields:
+    - name: name
+      label: Display name
+      type: string
+      required: true
+    - name: role
+      label: Role / title
+      type: string
+    - name: location
+      label: Location
+      type: string
+    - name: availability
+      label: Availability
+      type: string
+    - name: bio
+      label: Biography
+      type: text
+    - name: avatar
+      label: Avatar
+      type: image
+      options:
+        media: profile-assets
+        extensions:
+        - png
+        - jpg
+        - jpeg
+        - webp
+    - name: banner
+      label: Banner
+      type: image
+      options:
+        media: profile-assets
+        extensions:
+        - png
+        - jpg
+        - jpeg
+        - webp
+    - name: behance
+      label: My Behance URL
+      type: string
+    - name: email
+      label: Contact email
+      type: string
+    - name: appreciations
+      label: Appreciations
+      type: string
+    - name: followers
+      label: Followers
+      type: string
+    - name: following
+      label: Following
+      type: string
+    - name: show_stats
+      label: Show statistics
+      type: boolean
+    - name: social_links
+      label: Other social links
+      type: object
+      list: true
+      fields:
+      - name: label
+        label: Label
+        type: string
+      - name: url
+        label: URL
+        type: string
+settings:
+  content:
+    merge: true

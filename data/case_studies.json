@@ -1,0 +1,30 @@
+[
+  {
+    "slug": "gobyfish-rigging-thesister2024",
+    "title": "Goby Fish - Rigging (Cám - The Sister 2024) ",
+    "category": "3D Rigging",
+    "thumbnail": "/assets/projects/gobyfish-thumb.png",
+    "description": "Softwares using: Maya",
+    "published": true,
+    "sort_order": 100,
+    "show_thumbnail_as_cover": false,
+    "music_autoplay": false,
+    "music_loop": false,
+    "sections": [
+      {
+        "embed_title": "Goby Fish - Build Rig",
+        "embed_url": "<iframe src=\"https://fast.wistia.net/embed/iframe/ujwkr5r6no?autoplay=1&amp;controlsVisibleOnLoad=false&amp;playbar=false&amp;playButton=false&amp;smallPlayButton=false&amp;volumeControl=false&amp;endVideoBehavior=loop&amp;web_component=true&amp;seo=false&amp;videoFoam=false\" allow=\"autoplay\" frameborder=\"0\" scrolling=\"no\" class=\"wistia_embed\" width=\"560px\" height=\"315px\" sandbox=\"allow-same-origin allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox\"></iframe>",
+        "width": "90",
+        "alignment": "center",
+        "type": "embed"
+      },
+      {
+        "embed_title": "Goby Fish - Test With Animation",
+        "embed_url": "<iframe src=\"https://fast.wistia.net/embed/iframe/ddtjod4zcj?autoplay=1&amp;controlsVisibleOnLoad=false&amp;playbar=false&amp;playButton=false&amp;smallPlayButton=false&amp;volumeControl=false&amp;endVideoBehavior=loop&amp;web_component=true&amp;seo=false&amp;videoFoam=false\" allow=\"autoplay\" frameborder=\"0\" scrolling=\"no\" class=\"wistia_embed\" width=\"560px\" height=\"315px\" sandbox=\"allow-same-origin allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox\"></iframe>",
+        "width": "90",
+        "alignment": "center",
+        "type": "embed"
+      }
+    ]
+  }
+]
