@@ -1,0 +1,59 @@
+name: Sync project folders and organize media
+
+on:
+  push:
+    paths:
+      - 'data/case_studies.json'
+      - 'data/url_items.json'
+      - 'data/iframe_items.json'
+      - 'assets/projects/**'
+      - 'assets/uploads/**'
+      - 'scripts/prepare-project-folders.mjs'
+      - 'scripts/organize-project-thumbnails.mjs'
+      - 'scripts/optimize-images.mjs'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: project-media-sync-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  organize-and-optimize:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install image optimizer
+        run: npm install --no-save --no-package-lock sharp
+
+      - name: Move thumbnails into each project folder
+        run: node scripts/organize-project-thumbnails.mjs
+
+      - name: Sync project media folders
+        run: node scripts/prepare-project-folders.mjs
+
+      - name: Compress newly uploaded images
+        run: node scripts/optimize-images.mjs
+
+      - name: Commit organized media changes
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A data assets/projects assets/uploads
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: organize project thumbnails and sync media"
+            git push
+          else
+            echo "No generated media changes to commit."
+          fi
